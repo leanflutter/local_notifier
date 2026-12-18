@@ -1,41 +1,27 @@
-import 'package:bot_toast/bot_toast.dart';
+import 'package:flutter/widgets.dart';
 import 'package:local_notifier/local_notifier.dart';
-import 'package:local_notifier_example/pages/home.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:window_manager/window_manager.dart';
 
-void main() async {
+import 'pages/home.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await windowManager.ensureInitialized();
-
-  await localNotifier.setup(
-    appName: 'local_notifier_example',
-    shortcutPolicy: ShortcutPolicy.requireCreate,
-  );
-
+  await localNotifier.setup(appName: 'local_notifier_example');
   runApp(const MyApp());
 }
 
-class MyApp extends StatefulWidget {
+class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData(
-        primaryColor: const Color(0xff416ff4),
-        canvasColor: Colors.white,
-        scaffoldBackgroundColor: const Color(0xffF7F9FB),
-        dividerColor: Colors.grey.withValues(alpha: 0.3),
+    return WidgetsApp(
+      title: 'local_notifier example',
+      color: const Color(0xff315ad4),
+      debugShowCheckedModeBanner: false,
+      builder: (context, _) => const DefaultTextStyle(
+        style: TextStyle(fontSize: 14, height: 1.4, color: Color(0xff202632)),
+        child: HomePage(),
       ),
-      builder: BotToastInit(),
-      navigatorObservers: [BotToastNavigatorObserver()],
-      home: const HomePage(),
     );
   }
 }

@@ -89,6 +89,26 @@ void main() {
 
   tearDown(() => localNotifier.removeListener(item));
 
+  test('generated identifiers are distinct UUID v4 strings and round-trip', () {
+    final first = LocalNotification(title: 'same title');
+    final second = LocalNotification(title: first.title);
+    final restored = LocalNotification.fromJson(first.toJson());
+    for (final notification in [first, second, restored]) {
+      addTearDown(() => localNotifier.removeListener(notification));
+    }
+    expect(
+      first.identifier,
+      matches(
+        RegExp(
+          r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
+        ),
+      ),
+    );
+    expect(second.identifier, isNot(first.identifier));
+    expect(restored.identifier, first.identifier);
+    expect(item.identifier, tag);
+  });
+
   test('native binding rejects delivery before initialization', () {
     // Exercise the real build hook, FFI string list and error path without
     // creating a shortcut, requesting permission or posting a banner.

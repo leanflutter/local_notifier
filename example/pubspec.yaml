@@ -1,27 +1,17 @@
 name: local_notifier_example
-description: Demonstrates how to use the local_notifier plugin.
+description: Demonstrates desktop notifications with local_notifier.
 publish_to: "none"
 
 environment:
   sdk: ^3.14.0
 
 dependencies:
-  bot_toast: ^4.1.3
-  cupertino_icons: ^1.0.6
   flutter:
     sdk: flutter
   local_notifier:
     path: ../
-  material_ui: ^1.11.0
-  tray_manager: ^0.2.2
-  window_manager: ^0.3.8
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  mostly_reasonable_lints: ^0.1.2
-
-flutter:
-  uses-material-design: true
-  assets:
-    - images/
+  flutter_lints: ^6.0.0

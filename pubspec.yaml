@@ -18,11 +18,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
   nativeapi: ^0.6.4
-  uuid: ">=3.0.7 <5.0.0"
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  mostly_reasonable_lints: ^0.1.1
+  flutter_lints: ^6.0.0

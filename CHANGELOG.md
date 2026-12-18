@@ -1,5 +1,8 @@
 ## Unreleased
 
+* Keep Flutter and nativeapi as the only runtime dependencies. Automatically generated identifiers retain their UUID v4 format.
+* Simplify the example to use Flutter widgets and show the latest notification callbacks in the window. Remove the tray menu and window controls.
+
 * Use nativeapi for macOS, Windows and Linux. Remove the platform plugins and the Linux libnotify dependency.
 * Preserve the Dart notification and listener APIs. Support silent notifications, multiple action buttons and system dismissal reasons where available.
 * Require Dart 3.14 and Flutter 3.50. macOS requests notification permission on first use. Setup and delivery failures now complete the returned Future with an error.

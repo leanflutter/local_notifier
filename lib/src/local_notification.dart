@@ -1,9 +1,10 @@
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 import 'package:local_notifier/src/local_notification_action.dart';
 import 'package:local_notifier/src/local_notification_close_reason.dart';
 import 'package:local_notifier/src/local_notification_listener.dart';
 import 'package:local_notifier/src/local_notifier.dart';
-import 'package:uuid/uuid.dart';
 
 class LocalNotification with LocalNotificationListener {
   LocalNotification({
@@ -13,10 +14,7 @@ class LocalNotification with LocalNotificationListener {
     this.body,
     this.silent = false,
     this.actions,
-  }) {
-    if (identifier != null) {
-      this.identifier = identifier;
-    }
+  }) : identifier = identifier ?? _newIdentifier() {
     localNotifier.addListener(this);
   }
 
@@ -43,7 +41,22 @@ class LocalNotification with LocalNotificationListener {
     );
   }
 
-  String identifier = const Uuid().v4();
+  String identifier;
+
+  static final _random = Random.secure();
+
+  // Preserve the UUID v4 format used by persisted notifications.
+  static String _newIdentifier() {
+    final bytes = List.generate(16, (_) => _random.nextInt(256));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    final id = StringBuffer();
+    for (var i = 0; i < bytes.length; i++) {
+      if (i == 4 || i == 6 || i == 8 || i == 10) id.write('-');
+      id.write(bytes[i].toRadixString(16).padLeft(2, '0'));
+    }
+    return id.toString();
+  }
 
   /// Representing the title of the notification.
   String title;
