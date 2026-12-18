@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:local_notifier/src/local_notification_action.dart';
 import 'package:local_notifier/src/local_notification_close_reason.dart';
 import 'package:local_notifier/src/local_notification_listener.dart';

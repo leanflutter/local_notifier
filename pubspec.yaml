@@ -1,5 +1,5 @@
 name: local_notifier
-description: This plugin allows Flutter desktop apps to displaying local notifications.
+description: Local desktop notifications for Flutter via nativeapi on macOS, Windows and Linux.
 version: 0.1.6
 homepage: https://github.com/leanflutter/local_notifier
 
@@ -12,26 +12,17 @@ topics:
   - notifications
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
-  flutter: ">=3.3.0"
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
+  nativeapi: ^0.6.4
   uuid: ">=3.0.7 <5.0.0"
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   mostly_reasonable_lints: ^0.1.1
-
-flutter:
-  plugin:
-    platforms:
-      linux:
-        pluginClass: LocalNotifierPlugin
-      macos:
-        pluginClass: LocalNotifierPlugin
-      windows:
-        pluginClass: LocalNotifierPlugin

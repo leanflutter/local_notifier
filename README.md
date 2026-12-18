@@ -12,7 +12,7 @@
 
 [visits-count-image]: https://img.shields.io/badge/dynamic/json?label=Visits%20Count&query=value&url=https://api.countapi.xyz/hit/leanflutter.local_notifier/visits
 
-This plugin allows Flutter desktop apps to displaying local notifications.
+Display local desktop notifications from Flutter using [nativeapi](https://github.com/libnativeapi/nativeapi).
 
 ---
 
@@ -28,7 +28,6 @@ English | [简体中文](./README-ZH.md)
   - [Screenshots](#screenshots)
   - [Quick Start](#quick-start)
     - [Installation](#installation)
-      - [Linux requirements](#linux-requirements)
     - [Usage](#usage)
   - [Who's using it?](#whos-using-it)
   - [Related Links](#related-links)
@@ -69,15 +68,11 @@ dependencies:
       ref: main
 ```
 
-#### Linux requirements
+The development version requires Flutter 3.50, Dart 3.14 and nativeapi 0.6.4 or later.
 
-- `libnotify`
-
-Run the following command
-
-```
-sudo apt-get install libnotify-dev
-```
+- macOS requests permission on the first show and supports up to four buttons. Denial completes the `show()` future with an error.
+- Windows 10 and later support up to five buttons. Use `shortcutPolicy` to control Start menu shortcut creation.
+- Linux uses the session D-Bus notification service. No libnotify installation is required. Actions and sound depend on the server.
 
 ### Usage
 
@@ -92,12 +87,12 @@ await localNotifier.setup(
 LocalNotification notification = LocalNotification(
   title: "local_notifier_example",
   body: "hello flutter!",
+  actions: [LocalNotificationAction(text: 'Open')],
 );
 notification.onShow = () {
   print('onShow ${notification.identifier}');
 };
 notification.onClose = (closeReason) {
-  // Only supported on windows, other platforms closeReason is always unknown.
   switch (closeReason) {
     case LocalNotificationCloseReason.userCanceled:
       // do something
@@ -107,16 +102,16 @@ notification.onClose = (closeReason) {
       break;
     default:
   }
-  print('onClose ${_exampleNotification?.identifier} - $closeReason');
+  print('onClose ${notification.identifier} - $closeReason');
 };
 notification.onClick = () {
   print('onClick ${notification.identifier}');
 };
-notification?.onClickAction = (actionIndex) {
-  print('onClickAction ${notification?.identifier} - $actionIndex');
+notification.onClickAction = (actionIndex) {
+  print('onClickAction ${notification.identifier} - $actionIndex');
 };
 
-notification.show();
+await notification.show();
 ```
 
 > Please see the example app of this plugin for a full example.
@@ -127,7 +122,7 @@ notification.show();
 
 ## Related Links
 
-- https://github.com/mohabouje/WinToast
+- [nativeapi](https://github.com/libnativeapi/nativeapi)
 
 ## License
 

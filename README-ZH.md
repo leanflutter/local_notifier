@@ -12,7 +12,7 @@
 
 [visits-count-image]: https://img.shields.io/badge/dynamic/json?label=Visits%20Count&query=value&url=https://api.countapi.xyz/hit/leanflutter.local_notifier/visits
 
-这个插件允许 Flutter 桌面 应用显示本地通知。
+通过 [nativeapi](https://github.com/libnativeapi/nativeapi) 在 Flutter 桌面应用中显示本地通知。
 
 ---
 
@@ -28,7 +28,6 @@
   - [截图](#截图)
   - [快速开始](#快速开始)
     - [安装](#安装)
-      - [Linux requirements](#linux-requirements)
     - [用法](#用法)
   - [谁在用使用它？](#谁在用使用它)
   - [相关链接](#相关链接)
@@ -69,15 +68,11 @@ dependencies:
       ref: main
 ```
 
-#### Linux requirements
+当前开发版需要 Flutter 3.50、Dart 3.14 和 nativeapi 0.6.4 或更高版本。
 
-- `libnotify`
-
-运行以下命令
-
-```
-sudo apt-get install libnotify-dev
-```
+- macOS 首次显示通知时请求授权，最多支持四个按钮。授权被拒绝时，`show()` 返回的 Future 会报错。
+- Windows 10 及以上支持最多五个按钮。`shortcutPolicy` 控制开始菜单快捷方式。
+- Linux 通过会话 D-Bus 访问桌面通知服务，无需安装 libnotify。按钮和静音效果取决于通知服务。
 
 ### 用法
 
@@ -92,12 +87,12 @@ await localNotifier.setup(
 LocalNotification notification = LocalNotification(
   title: "local_notifier_example",
   body: "hello flutter!",
+  actions: [LocalNotificationAction(text: 'Open')],
 );
 notification.onShow = () {
   print('onShow ${notification.identifier}');
 };
 notification.onClose = (closeReason) {
-  // 只支持在windows，其他平台 closeReason 始终为 unknown。
   switch (closeReason) {
     case LocalNotificationCloseReason.userCanceled:
       // do something
@@ -107,16 +102,16 @@ notification.onClose = (closeReason) {
       break;
     default:
   }
-  print('onClose ${_exampleNotification?.identifier} - $closeReason');
+  print('onClose ${notification.identifier} - $closeReason');
 };
 notification.onClick = () {
   print('onClick ${notification.identifier}');
 };
-notification?.onClickAction = (actionIndex) {
-  print('onClickAction ${notification?.identifier} - $actionIndex');
+notification.onClickAction = (actionIndex) {
+  print('onClickAction ${notification.identifier} - $actionIndex');
 };
 
-notification.show();
+await notification.show();
 ```
 
 > 请看这个插件的示例应用，以了解完整的例子。
@@ -127,7 +122,7 @@ notification.show();
 
 ## 相关链接
 
-- https://github.com/mohabouje/WinToast
+- [nativeapi](https://github.com/libnativeapi/nativeapi)
 
 ## 许可证
 

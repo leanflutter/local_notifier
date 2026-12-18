@@ -1,3 +1,9 @@
+## Unreleased
+
+* Use nativeapi for macOS, Windows and Linux. Remove the platform plugins and the Linux libnotify dependency.
+* Preserve the Dart notification and listener APIs. Support silent notifications, multiple action buttons and system dismissal reasons where available.
+* Require Dart 3.14 and Flutter 3.50. macOS requests notification permission on first use. Setup and delivery failures now complete the returned Future with an error.
+
 ## 0.1.6
 
 * Updates minimum supported SDK version to Flutter 3.3/Dart 3.0.
